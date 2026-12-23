@@ -3,7 +3,7 @@
   Forecast(
     city='Heidelberg',
     forecast_date=datetime.date(2021, 12, 28),
-    request_date=datetime.datetime(2021, 12, 27, 15, 28, 7, tzinfo=<DstTzInfo 'CET' LMT+0:18:00 STD>),
+    request_date=datetime.datetime(2021, 12, 27, 15, 28, 7, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin')),
     status_id=0,
     text='Kein Eis',
   )
@@ -12,7 +12,7 @@
   Forecast(
     city='Heidelberg',
     forecast_date=datetime.date(2021, 12, 28),
-    request_date=datetime.datetime(2021, 12, 27, 15, 28, 7, tzinfo=<DstTzInfo 'CET' LMT+0:18:00 STD>),
+    request_date=datetime.datetime(2021, 12, 27, 15, 28, 7, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin')),
     status_id=1,
     text='Eis',
   )
@@ -21,7 +21,7 @@
   Forecast(
     city='Heidelberg',
     forecast_date=datetime.date(2021, 12, 28),
-    request_date=datetime.datetime(2021, 12, 27, 15, 28, 7, tzinfo=<DstTzInfo 'CET' LMT+0:18:00 STD>),
+    request_date=datetime.datetime(2021, 12, 27, 15, 28, 7, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin')),
     status_id=2,
     text='Evtl Eis',
   )

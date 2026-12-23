@@ -6,8 +6,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from enum import StrEnum
 from typing import Any
-
-import pytz
+from zoneinfo import ZoneInfo
 
 
 class ForecastType(StrEnum):
@@ -59,21 +58,15 @@ class Forecast:
 
         """
         data = data["result"]
-        cet = pytz.timezone("CET")
         return Forecast(
             request_date=datetime.strptime(
                 data.get("requestDate"),
                 "%Y-%m-%d %H:%M:%S",
-            ).replace(tzinfo=cet),
+            ).replace(tzinfo=ZoneInfo("Europe/Berlin")),
             status_id=data.get("forecastId"),
             text=data.get("forecastText").replace(".", ""),
             city=data.get("forecastCity"),
-            forecast_date=datetime.strptime(
-                data.get("forecastDate"),
-                "%Y-%m-%d",
-            )
-            .replace(tzinfo=cet)
-            .date(),
+            forecast_date=date.fromisoformat(data["forecastDate"]),
         )
 
 
